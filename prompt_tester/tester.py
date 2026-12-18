@@ -12,6 +12,7 @@ from typing import Any
 @dataclass
 class TestResult:
     """Result of testing a single prompt against an LLM endpoint."""
+    __test__ = False
 
     prompt: str
     model: str

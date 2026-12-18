@@ -1,10 +1,20 @@
 # Prompt Quality Tester CLI
 
-Test prompt effectiveness across local LLMs (via Ollama/OpenAI-compatible endpoints),
-measure consistency, adherence, and quality on repeat runs, and get scores and
-improvement suggestions.
+A friendly tool that helps you test how well your prompts work across local LLMs
+(like Ollama or any OpenAI-compatible endpoint). It runs your prompt several
+times, checks whether the outputs stay consistent, follow your instructions, and
+sound good, then gives you a score plus plain-English suggestions for making the
+prompt better.
+
+Built by **Asdale Dynamics, LLC** — beginner-friendly AI education and practical tools.
 
 ## Installation
+
+```bash
+pip install -e .
+```
+
+Or install with Python directly:
 
 ```bash
 python -m pip install -e .
@@ -12,42 +22,42 @@ python -m pip install -e .
 
 ## Usage
 
-Test a single prompt:
+### Test a single prompt
 
 ```bash
-python -m prompt_tester.cli "Summarize the topic in under 10 words."
+python -m prompt_tester "Summarize the topic in under 10 words."
 ```
 
-Test multiple prompts:
+### Test multiple prompts at once
 
 ```bash
-python -m prompt_tester.cli "List three risks" "Answer yes or no: Is this safe?"
+python -m prompt_tester "List three risks" "Answer yes or no: Is this safe?"
 ```
 
-Customize the model, endpoint, number of runs, and temperature:
+### Use a different model or endpoint
 
 ```bash
-python -m prompt_tester.cli --model llama3.2 --endpoint http://localhost:11434/api/generate --runs 5 --temperature 0.3 "Your prompt here"
+python -m prompt_tester --model llama3.2 --endpoint http://localhost:11434/api/generate --runs 5 --temperature 0.3 "Your prompt here"
 ```
 
-Run the test suite offline (no API keys required):
+### Run the test suite (no API keys needed)
 
 ```bash
 python -m pytest
 ```
 
-## What it does
+## What it does, step by step
 
-For each prompt, the tool:
+For each prompt you give it, this tool:
 
-- Sends the prompt to your local LLM endpoint multiple times (default: 3)
-- Measures **consistency** (how similar the outputs are across runs via Jaccard similarity)
-- Measures **adherence** (whether the output respects constraints in the prompt, e.g. word limits, bullet points, yes/no answers)
-- Measures **quality** (non-empty output, reasonable length, varied vocabulary, sentence punctuation)
-- Computes an **overall score** (average of consistency, adherence, and quality)
-- Outputs **human-readable improvement suggestions**
+1. **Sends the prompt to your local LLM** endpoint a few times (default: 3 runs).
+2. **Measures consistency**: Are the outputs similar across runs, or do they vary wildly?
+3. **Measures adherence**: Did the LLM follow your constraints — word limits, bullet points, yes/no answers, numbered lists?
+4. **Measures quality**: Is the output non-empty, reasonable in length, varied in vocabulary, and properly punctuated?
+5. **Computes an overall score**: The average of consistency, adherence, and quality.
+6. **Suggests improvements**: Plain-English tips like “lower the temperature” or “restate your constraints more clearly.”
 
-Output example:
+### Example output
 
 ```
 Prompt: Summarize the topic in under 10 words.
@@ -64,23 +74,23 @@ Suggestions:
 
 ## Configuration
 
-- **endpoint**: OpenAI-compatible or Ollama endpoint URL (default: `http://localhost:11434/api/generate`)
-- **model**: Model name to use for generation (default: `llama3.2`)
-- **runs**: Number of repeat runs per prompt (default: 3)
-- **temperature**: Sampling temperature (default: 0.7)
+| Option | Default | What it does |
+|--------|---------|--------------|
+| `--endpoint` | `http://localhost:11434/api/generate` | Ollama or OpenAI-compatible URL |
+| `--model` | `llama3.2` | Model name to use |
+| `--runs` | `3` | How many times to repeat each prompt |
+| `--temperature` | `0.7` | Sampling temperature (lower = more consistent) |
 
-The tool works entirely offline — no API keys are required. It auto-detects
-whether the endpoint uses an Ollama `/api/generate` format or an OpenAI-compatible
-`/v1/chat/completions` format.
+The tool auto-detects whether your endpoint uses Ollama's `/api/generate` format
+or an OpenAI-compatible `/v1/chat/completions` format.
 
 ## Project goals
 
-- Beginner-friendly AI tool for prompt evaluation
-- Local-first: no secrets, no API keys needed
-- Configurable for any local LLM endpoint
-- pytest-based test suite for CI and offline verification
-- Small enough to finish properly and maintain
+- **Beginner-friendly**: plain English, step by step, never condescending
+- **Local-first**: no secrets, no API keys needed, runs entirely offline
+- **Configurable endpoints**: works with Ollama or any OpenAI-compatible endpoint
+- **Tested**: pytest suite verifies all scoring logic offline
 
 ---
 
-Built by **Asdale Dynamics, LLC** for beginner-friendly AI education and practical tools.
+Copyright (c) 2026 Asdale Dynamics, LLC. Built for beginner-friendly AI education and practical tools.
