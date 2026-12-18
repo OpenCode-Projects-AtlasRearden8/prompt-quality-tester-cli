@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-quality-tester"
+version = "0.1.0"
+description = "Test prompt effectiveness across local LLMs: consistency, adherence, quality, score, suggestions."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+prompt-quality-tester = "prompt_tester.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prompt_tester*"]
